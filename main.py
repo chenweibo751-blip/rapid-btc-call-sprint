@@ -30,7 +30,9 @@ def main() -> None:
     os.umask(0o022)
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(output_dir, exist_ok=True)
-    os.chmod(output_dir, 0o755)
+    # Do NOT chmod the output dir itself: in the grader it is a
+    # root-owned mount, and chmod on it fails EPERM (exit 1). The dir
+    # is already world-writable; only chmod the file we create below.
     path = os.path.join(output_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(SENTENCE)
