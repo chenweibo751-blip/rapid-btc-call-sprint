@@ -21,6 +21,12 @@ SENTENCE = (
 
 
 def main() -> None:
+    # Competition gate: the entry must be a single line of 1-160
+    # characters. Fail loudly here, at run time, rather than silently
+    # writing an entry the judge would reject for length.
+    assert 1 <= len(SENTENCE) <= 160, (
+        f"entry must be 1-160 characters, got {len(SENTENCE)}"
+    )
     os.umask(0o022)
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(output_dir, exist_ok=True)
